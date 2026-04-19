@@ -5,6 +5,18 @@
     "size": "M",
     "price": 1000,
     "brand": "Nike",
-    "quantity": 10
+    "modelQuantity": 10,
+    "extra": "-",
+    "storeQuantity": 3
+  },
+  {
+    "type": "Pants",
+    "name": "Sport Pants",
+    "size": "L",
+    "price": 1200,
+    "brand": "Nike",
+    "modelQuantity": 5,
+    "extra": "85",
+    "storeQuantity": 2
   }
 ]
