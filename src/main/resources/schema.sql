@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS clothes_items (
+id SERIAL PRIMARY KEY,
+type VARCHAR(30) NOT NULL,
+name VARCHAR(30) NOT NULL,
+size VARCHAR(30) NOT NULL,
+price DOUBLE PRECISION NOT NULL,
+brand VARCHAR(30) NOT NULL,
+model_quantity INTEGER NOT NULL,
+store_quantity INTEGER NOT NULL,
+waist_size INTEGER,
+sleeve_length INTEGER,
+has_hood BOOLEAN,
+sole_material VARCHAR(30),
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
