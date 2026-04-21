@@ -1,5 +1,6 @@
 package sumdu.edu.ua;
 
+import java.sql.SQLException;
 import java.util.Scanner;
 import java.util.InputMismatchException;
 import java.util.List;
@@ -12,6 +13,17 @@ public class Main {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+
+        String propertiesPath = args[0];
+        DatabaseManager dbManager;
+        try {
+            dbManager = new DatabaseManager(propertiesPath);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Помилка ініціалізації БД: " + e.getMessage());
+            scanner.close();
+            return;
+        }
+
         Store store = new Store("Nike Store");
         StoreJsonStorage.loadFromJson(store, "src/main/java/sumdu/edu/ua/input.json");
         boolean running = true;
@@ -23,7 +35,7 @@ public class Main {
 
             switch (choice) {
                 case 1 -> searchMenu(scanner, store);
-                case 2 -> createObjectMenu(scanner, store);
+                case 2 -> createObjectMenu(scanner, store, dbManager);
                 case 3 -> printAll(store);
                 case 4 -> {
                     StoreJsonStorage.saveToJson(store, "src/main/java/sumdu/edu/ua/input.json");
@@ -89,7 +101,7 @@ public class Main {
         }
     }
 
-    private static void createObjectMenu(Scanner scanner, Store store) {
+    private static void createObjectMenu(Scanner scanner, Store store, DatabaseManager dbManager) {
 
         System.out.println("\nОберіть тип об'єкта:");
         System.out.println("1. Clothes");
@@ -101,11 +113,11 @@ public class Main {
         int choice = readInt(scanner, "Оберіть пункт: ");
 
         switch (choice) {
-            case 1 -> createBaseClothes(scanner, store);
-            case 2 -> createPants(scanner, store);
-            case 3 -> createShirts(scanner, store);
-            case 4 -> createJackets(scanner, store);
-            case 5 -> createShoes(scanner, store);
+            case 1 -> createBaseClothes(scanner, store, dbManager);
+            case 2 -> createPants(scanner, store, dbManager);
+            case 3 -> createShirts(scanner, store, dbManager);
+            case 4 -> createJackets(scanner, store, dbManager);
+            case 5 -> createShoes(scanner, store, dbManager);
             default -> System.out.println("Невірний вибір типу.");
         }
     }
@@ -120,7 +132,7 @@ public class Main {
     /**
      * Створення звичайного одягу.
      */
-    private static void createBaseClothes(Scanner scanner, Store store) {
+    private static void createBaseClothes(Scanner scanner, Store store, DatabaseManager dbManager) {
         try {
             String name = readNonEmptyString(scanner, "Назва: ");
             Size size = readSize(scanner, "Розмір (XS, S, M, L, XL): ");
@@ -131,6 +143,7 @@ public class Main {
 
             Clothes cl = new Clothes(name, size, price, brand, modelQuantity);
             store.addNewClothes(cl, storeQuantity);
+            insertIntoDatabase(dbManager, cl, storeQuantity);
             System.out.println("Товар додано в магазин");
         } catch (IllegalArgumentException e) {
             System.out.println("Помилка валідації: " + e.getMessage());
@@ -140,7 +153,7 @@ public class Main {
     /**
      * Створення штанів.
      */
-    private static void createPants(Scanner scanner, Store store) {
+    private static void createPants(Scanner scanner, Store store, DatabaseManager dbManager) {
         try {
             String name = readNonEmptyString(scanner, "Назва: ");
             Size size = readSize(scanner, "Розмір (XS, S, M, L, XL): ");
@@ -152,6 +165,7 @@ public class Main {
 
             Clothes cl = new Pants(name, size, price, brand, modelQuantity, waistSize);
             store.addNewClothes(cl, storeQuantity);
+            insertIntoDatabase(dbManager, cl, storeQuantity);
             System.out.println("Товар додано в магазин");
         } catch (IllegalArgumentException e) {
             System.out.println("Помилка валідації: " + e.getMessage());
@@ -161,7 +175,7 @@ public class Main {
     /**
      * Створення курток.
      */
-    private static void createJackets(Scanner scanner, Store store) {
+    private static void createJackets(Scanner scanner, Store store, DatabaseManager dbManager) {
         try {
             String name = readNonEmptyString(scanner, "Назва: ");
             Size size = readSize(scanner, "Розмір (XS, S, M, L, XL): ");
@@ -173,6 +187,7 @@ public class Main {
 
             Clothes cl = new Jackets(name, size, price, brand, modelQuantity, hasHood);
             store.addNewClothes(cl, storeQuantity);
+            insertIntoDatabase(dbManager, cl, storeQuantity);
             System.out.println("Товар додано в магазин");
         } catch (IllegalArgumentException e) {
             System.out.println("Помилка валідації: " + e.getMessage());
@@ -182,7 +197,7 @@ public class Main {
     /**
      * Створення черевиків.
      */
-    private static void createShoes(Scanner scanner, Store store) {
+    private static void createShoes(Scanner scanner, Store store, DatabaseManager dbManager) {
         try {
             String name = readNonEmptyString(scanner, "Назва: ");
             Size size = readSize(scanner, "Розмір (XS, S, M, L, XL): ");
@@ -194,6 +209,7 @@ public class Main {
 
             Clothes cl = new Shoes(name, size, price, brand, modelQuantity, soleMaterial);
             store.addNewClothes(cl, storeQuantity);
+            insertIntoDatabase(dbManager, cl, storeQuantity);
             System.out.println("Товар додано в магазин");
         } catch (IllegalArgumentException e) {
             System.out.println("Помилка валідації: " + e.getMessage());
@@ -203,7 +219,7 @@ public class Main {
     /**
      * Створення сорочок.
      */
-    private static void createShirts(Scanner scanner, Store store) {
+    private static void createShirts(Scanner scanner, Store store, DatabaseManager dbManager) {
         try {
             String name = readNonEmptyString(scanner, "Назва: ");
             Size size = readSize(scanner, "Розмір (XS, S, M, L, XL): ");
@@ -215,9 +231,20 @@ public class Main {
 
             Clothes cl = new Shirts(name, size, price, brand, modelQuantity, sleeveLength);
             store.addNewClothes(cl, storeQuantity);
+            insertIntoDatabase(dbManager, cl, storeQuantity);
             System.out.println("Товар додано в магазин");
         } catch (IllegalArgumentException e) {
             System.out.println("Помилка валідації: " + e.getMessage());
+        }
+    }
+
+    private static void insertIntoDatabase(DatabaseManager dbManager, Clothes cl, int storeQuantity) {
+        StoreItem newItem = new StoreItem(cl, storeQuantity);
+        try {
+            dbManager.insertClothesItem(newItem);
+            System.out.println("Товар додано в БД");
+        } catch (SQLException e) {
+            System.out.println("Помилка INSERT: " + e.getMessage());
         }
     }
 
