@@ -6,7 +6,7 @@ import sumdu.edu.ua.enums.Size;
 /**
  * Модель елемента одягу.
  */
-public class Clothes {
+public abstract class Clothes implements Comparable<Clothes> {
 
     private String name;
     private Size size;
