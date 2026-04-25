@@ -1,5 +1,6 @@
 package sumdu.edu.ua;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.InputMismatchException;
 import java.util.List;
@@ -25,12 +26,13 @@ public class Main {
                 case 1 -> searchMenu(scanner, store);
                 case 2 -> createObjectMenu(scanner, store);
                 case 3 -> printAll(store);
-                case 4 -> {
+                case 4 -> printSortedAll(store);
+                case 5 -> {
                     StoreJsonStorage.saveToJson(store, "src/main/java/sumdu/edu/ua/input.json");
                     running = false;
                     System.out.println("Вихід");
                 }
-                default -> System.out.println("Невірний пункт меню. Число повинно бути 1-4");
+                default -> System.out.println("Невірний пункт меню. Число повинно бути 1-5");
             }
         }
         scanner.close();
@@ -89,23 +91,43 @@ public class Main {
         }
     }
 
+    private static void printSortedAll(Store store) {
+        List<StoreItem> items = store.getItems();
+        if (items.isEmpty()) {
+            System.out.println("Список порожній.");
+            return;
+        }
+
+        List<Clothes> sorted = new ArrayList<Clothes>();
+
+        int i;
+        for (i = 0; i < items.size(); i++) {
+            sorted.add(items.get(i).getClothes());
+        }
+
+        sorted.sort(null); // використовує Comparable<Clothes>
+
+        System.out.println("Відсортовані об'єкти:");
+        for (i = 0; i < sorted.size(); i++) {
+            System.out.println((i + 1) + ". " + sorted.get(i));
+        }
+    }
+
     private static void createObjectMenu(Scanner scanner, Store store) {
 
         System.out.println("\nОберіть тип об'єкта:");
-        System.out.println("1. Clothes");
-        System.out.println("2. Pants");
-        System.out.println("3. Shirts");
-        System.out.println("4. Jackets");
-        System.out.println("5. Shoes");
+        System.out.println("1. Pants");
+        System.out.println("2. Shirts");
+        System.out.println("3. Jackets");
+        System.out.println("4. Shoes");
 
         int choice = readInt(scanner, "Оберіть пункт: ");
 
         switch (choice) {
-            case 1 -> createBaseClothes(scanner, store);
-            case 2 -> createPants(scanner, store);
-            case 3 -> createShirts(scanner, store);
-            case 4 -> createJackets(scanner, store);
-            case 5 -> createShoes(scanner, store);
+            case 1 -> createPants(scanner, store);
+            case 2 -> createShirts(scanner, store);
+            case 3 -> createJackets(scanner, store);
+            case 4 -> createShoes(scanner, store);
             default -> System.out.println("Невірний вибір типу.");
         }
     }
@@ -114,27 +136,8 @@ public class Main {
         System.out.println("\n1. Пошук об'єкта");
         System.out.println("2. Створити новий об'єкт");
         System.out.println("3. Показати всі об'єкти");
-        System.out.println("4. Вихід");
-    }
-
-    /**
-     * Створення звичайного одягу.
-     */
-    private static void createBaseClothes(Scanner scanner, Store store) {
-        try {
-            String name = readNonEmptyString(scanner, "Назва: ");
-            Size size = readSize(scanner, "Розмір (XS, S, M, L, XL): ");
-            double price = readDouble(scanner, "Ціна: ");
-            String brand = readNonEmptyString(scanner, "Бренд: ");
-            int modelQuantity = readInt(scanner, "Кількість у моделі: ");
-            int storeQuantity = readInt(scanner, "Кількість в магазині: ");
-
-            Clothes cl = new Clothes(name, size, price, brand, modelQuantity);
-            store.addNewClothes(cl, storeQuantity);
-            System.out.println("Товар додано в магазин");
-        } catch (IllegalArgumentException e) {
-            System.out.println("Помилка валідації: " + e.getMessage());
-        }
+        System.out.println("4. Вивести відсортовані об'єкти");
+        System.out.println("5. Вихід");
     }
 
     /**
