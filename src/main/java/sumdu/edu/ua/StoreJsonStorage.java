@@ -70,9 +70,7 @@ public class StoreJsonStorage {
         Size size = Size.valueOf(d.getSize());
         Clothes clothes;
 
-        if ("Clothes".equals(d.getType())) {
-            clothes = new Clothes(d.getName(), size, d.getPrice(), d.getBrand(), d.getModelQuantity());
-        } else if ("Pants".equals(d.getType())) {
+        if ("Pants".equals(d.getType())) {
             clothes = new Pants(d.getName(), size, d.getPrice(), d.getBrand(), d.getModelQuantity(), Integer.parseInt(d.getExtra()));
         } else if ("Shirts".equals(d.getType())) {
             clothes = new Shirts(d.getName(), size, d.getPrice(), d.getBrand(), d.getModelQuantity(), Integer.parseInt(d.getExtra()));
@@ -112,7 +110,7 @@ public class StoreJsonStorage {
             d.setType("Shoes");
             d.setExtra(shoes.getSoleMaterial());
         } else {
-            d.setType("Clothes");
+            throw new IllegalArgumentException("Unsupported type");
         }
 
         return d;
