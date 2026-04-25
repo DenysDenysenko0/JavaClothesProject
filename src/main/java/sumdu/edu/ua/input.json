@@ -1,12 +1,12 @@
 [
   {
-    "type": "Clothes",
-    "name": "Hoodie",
+    "type": "Shirts",
+    "name": "T-Shirt",
     "size": "M",
     "price": 1000,
     "brand": "Nike",
     "modelQuantity": 10,
-    "extra": "-",
+    "extra": "30",
     "storeQuantity": 3
   },
   {
