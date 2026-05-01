@@ -53,4 +53,38 @@ class StoreItemComparatorsTest {
         assertEquals("Shirt", list.get(1).getClothes().getName());
         assertEquals("Shoes", list.get(2).getClothes().getName());
     }
+
+    @Test
+    void shouldKeepSingleItemAfterSorting() {
+        List<StoreItem> list = new ArrayList<StoreItem>();
+        list.add(new StoreItem(new Shoes("Only Shoes", Size.M, 1500, "Puma", 1, "Rubber"), 3));
+
+        Collections.sort(list, StoreItemComparators.byPrice());
+
+        assertEquals(1, list.size());
+        assertEquals("Only Shoes", list.get(0).getClothes().getName());
+    }
+
+    @Test
+    void shouldSortByNameWhenPricesAreEqual() {
+        List<StoreItem> list = new ArrayList<StoreItem>();
+        list.add(new StoreItem(new Shoes("C Shoes", Size.M, 1000, "Puma", 1, "Rubber"), 3));
+        list.add(new StoreItem(new Pants("A Pants", Size.L, 1000, "Nike", 2, 80), 5));
+        list.add(new StoreItem(new Shirts("B Shirt", Size.S, 1000, "Adidas", 4, 55), 2));
+
+        Collections.sort(list, StoreItemComparators.byPrice());
+
+        assertEquals("A Pants", list.get(0).getClothes().getName());
+        assertEquals("B Shirt", list.get(1).getClothes().getName());
+        assertEquals("C Shoes", list.get(2).getClothes().getName());
+    }
+
+    @Test
+    void shouldSortEmptyListWithoutError() {
+        List<StoreItem> list = new ArrayList<StoreItem>();
+
+        Collections.sort(list, StoreItemComparators.byName());
+
+        assertEquals(0, list.size());
+    }
 }
