@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.InputMismatchException;
 import java.util.List;
+import java.util.Collections;
+import java.util.Comparator;
+
 import sumdu.edu.ua.enums.Size;
 
 /**
@@ -26,7 +29,7 @@ public class Main {
                 case 1 -> searchMenu(scanner, store);
                 case 2 -> createObjectMenu(scanner, store);
                 case 3 -> printAll(store);
-                case 4 -> printSortedAll(store);
+                case 4 -> printSortedAll(scanner, store);
                 case 5 -> {
                     StoreJsonStorage.saveToJson(store, "src/main/java/sumdu/edu/ua/input.json");
                     running = false;
@@ -91,26 +94,76 @@ public class Main {
         }
     }
 
-    private static void printSortedAll(Store store) {
+    /**
+     * Виводить товари магазину після сортування за критерієм який обрав користувач.
+     */
+    private static void printSortedAll(Scanner scanner, Store store) {
         List<StoreItem> items = store.getItems();
         if (items.isEmpty()) {
             System.out.println("Список порожній.");
             return;
         }
 
-        List<Clothes> sorted = new ArrayList<Clothes>();
+        Comparator<StoreItem> comparator = readSortComparator(scanner);
+
+        if (comparator == null) {
+            System.out.println("Повернення в головне меню.");
+            return;
+        }
+
+        List<StoreItem> sorted = new ArrayList<StoreItem>();
 
         int i;
         for (i = 0; i < items.size(); i++) {
-            sorted.add(items.get(i).getClothes());
+            sorted.add(items.get(i));
         }
 
-        sorted.sort(null); // використовує Comparable<Clothes>
+        Collections.sort(sorted, comparator);
 
         System.out.println("Відсортовані об'єкти:");
         for (i = 0; i < sorted.size(); i++) {
             System.out.println((i + 1) + ". " + sorted.get(i));
         }
+    }
+
+    /**
+     * Зчитує вибір критерію сортування і повертає відповідний Comparator.
+     *
+     * @param scanner об'єкт для зчитування введення з консолі
+     * @return Comparator для сортування або null якщо користувач повертається в головне меню
+     */
+    private static Comparator<StoreItem> readSortComparator(Scanner scanner) {
+        while (true) {
+            printSortMenu();
+            int choice = readInt(scanner, "Оберіть критерій сортування: ");
+
+            switch (choice) {
+                case 1 -> {
+                    return StoreItemComparators.byName();
+                }
+                case 2 -> {
+                    return StoreItemComparators.byPrice();
+                }
+                case 3 -> {
+                    return StoreItemComparators.byStoreQuantityDescending();
+                }
+                case 0 -> {
+                    return null;
+                }
+                default -> System.out.println("Невірний пункт меню. Число повинно бути 0-3");
+            }
+        }
+    }
+
+    /**
+     * Виводить підменю вибору критерію сортування.
+     */
+    private static void printSortMenu() {
+        System.out.println("\nОберіть критерій сортування:");
+        System.out.println("1. Сортувати за назвою");
+        System.out.println("2. Сортувати за ціною");
+        System.out.println("3. Сортувати за кількістю в магазині");
+        System.out.println("0. Повернутися в головне меню");
     }
 
     private static void createObjectMenu(Scanner scanner, Store store) {
