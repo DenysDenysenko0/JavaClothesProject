@@ -1,22 +1,32 @@
 [
   {
-    "type": "Clothes",
-    "name": "Hoodie",
+    "type": "Shirts",
+    "name": "C Shirt",
     "size": "M",
-    "price": 1000,
-    "brand": "Nike",
-    "modelQuantity": 10,
-    "extra": "-",
-    "storeQuantity": 3
+    "price": 900.0,
+    "brand": "Puma",
+    "modelQuantity": 3,
+    "extra": "60",
+    "storeQuantity": 4
   },
   {
     "type": "Pants",
-    "name": "Sport Pants",
+    "name": "A Pants",
     "size": "L",
-    "price": 1200,
+    "price": 1200.0,
     "brand": "Nike",
-    "modelQuantity": 5,
-    "extra": "85",
-    "storeQuantity": 2
+    "modelQuantity": 2,
+    "extra": "80",
+    "storeQuantity": 8
+  },
+  {
+    "type": "Shoes",
+    "name": "B Shoes",
+    "size": "XL",
+    "price": 200.0,
+    "brand": "Lacosta",
+    "modelQuantity": 2,
+    "extra": "Rubber",
+    "storeQuantity": 1
   }
 ]

@@ -6,7 +6,7 @@ import sumdu.edu.ua.enums.Size;
 /**
  * Модель елемента одягу.
  */
-public class Clothes {
+public abstract class Clothes implements Comparable<Clothes> {
 
     private String name;
     private Size size;
@@ -148,5 +148,13 @@ public class Clothes {
                 && Objects.equals(name, clothes.name)
                 && size == clothes.size
                 && Objects.equals(brand, clothes.brand);
+    }
+
+    @Override
+    public int compareTo(Clothes other) {
+        if (other == null) {
+            throw new IllegalArgumentException("Compared object cannot be null");
+        }
+        return this.name.compareToIgnoreCase(other.name);
     }
 }
