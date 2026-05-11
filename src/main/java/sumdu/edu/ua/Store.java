@@ -4,6 +4,7 @@ import sumdu.edu.ua.enums.Size;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Магазин який агрегує товари.
@@ -94,5 +95,21 @@ public class Store {
         }
 
         return result;
+    }
+
+    public StoreItem searchByUuid(UUID uuid) {
+        if (uuid == null) {
+            throw new IllegalArgumentException("UUID cannot be null");
+        }
+
+        int i;
+        for (i = 0; i < items.size(); i++) {
+            StoreItem item = items.get(i);
+            if (item.getClothes().getUuid().equals(uuid)) {
+                return item;
+            }
+        }
+
+        return null;
     }
 }
