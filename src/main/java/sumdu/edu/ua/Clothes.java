@@ -1,13 +1,16 @@
 package sumdu.edu.ua;
 
 import java.util.Objects;
+import java.util.UUID;
+
 import sumdu.edu.ua.enums.Size;
 
 /**
  * Модель елемента одягу.
  */
-public abstract class Clothes implements Comparable<Clothes> {
+public abstract class Clothes implements Comparable<Clothes>, Identifiable {
 
+    private UUID uuid;
     private String name;
     private Size size;
     private double price;
@@ -25,11 +28,50 @@ public abstract class Clothes implements Comparable<Clothes> {
      * @throws IllegalArgumentException якщо дані некоректні
      */
     public Clothes(String name, Size size, double price, String brand, int quantity) {
+        this.uuid = UUID.randomUUID();
         setName(name);
         setSize(size);
         setPrice(price);
         setBrand(brand);
         setQuantity(quantity);
+    }
+
+    /**
+     * Створює об'єкт одягу з UUID.
+     * Використовується під час завантаження з JSON.
+     *
+     * @param uuid ідентифікатор
+     * @param name назва
+     * @param size розмір
+     * @param price ціна
+     * @param brand бренд
+     * @param quantity кількість
+     */
+    public Clothes(UUID uuid, String name, Size size, double price, String brand, int quantity) {
+        setUuid(uuid);
+        setName(name);
+        setSize(size);
+        setPrice(price);
+        setBrand(brand);
+        setQuantity(quantity);
+    }
+
+    @Override
+    public UUID getUuid() {
+        return uuid;
+    }
+
+    /**
+     * Встановлює UUID.
+     *
+     * @param uuid ідентифікатор
+     * @throws IllegalArgumentException якщо UUID null
+     */
+    public void setUuid(UUID uuid) {
+        if (uuid == null) {
+            throw new IllegalArgumentException("UUID cannot be null");
+        }
+        this.uuid = uuid;
     }
 
     /**
@@ -41,15 +83,12 @@ public abstract class Clothes implements Comparable<Clothes> {
         if (other == null) {
             throw new IllegalArgumentException("Source object cannot be null");
         }
+        this.uuid = UUID.randomUUID();
         this.name = other.name;
         this.size = other.size;
         this.price = other.price;
         this.brand = other.brand;
         this.quantity = other.quantity;
-    }
-
-    public String getName() {
-        return name;
     }
 
     /**
@@ -136,7 +175,7 @@ public abstract class Clothes implements Comparable<Clothes> {
 
     @Override
     public String toString() {
-        return "Clothes{" + "name='" + name + '\'' + ", size=" + size + ", price=" + price + ", brand='" + brand + '\'' + ", quantity=" + quantity + '}';
+        return "Clothes{" + "uuid=" + uuid + ", name='" + name + '\'' + ", size=" + size + ", price=" + price + ", brand='" + brand + '\'' + ", quantity=" + quantity + '}';
     }
 
     @Override
