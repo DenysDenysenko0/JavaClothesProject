@@ -6,6 +6,7 @@ import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.UUID;
 
 import sumdu.edu.ua.enums.Size;
 
@@ -49,7 +50,8 @@ public class Main {
             System.out.println("1. Пошук за брендом");
             System.out.println("2. Пошук за розміром");
             System.out.println("3. Пошук за діапазоном ціни");
-            System.out.println("4. Повернутися в головне меню");
+            System.out.println("4. Пошук за UUID");
+            System.out.println("5. Повернутися в головне меню");
 
             int choice = readInt(scanner, "Оберіть пункт: ");
 
@@ -74,7 +76,8 @@ public class Main {
 
                     printStoreSearchResults(store.searchByPriceRange(minPrice, maxPrice));
                 }
-                case 4 -> searching = false;
+                case 4 -> searchByUuid(scanner, store);
+                case 5 -> searching = false;
                 default -> System.out.println("Невірний пункт меню. Число повинно бути 1-4");
             }
         }
@@ -91,6 +94,28 @@ public class Main {
         int i;
         for (i = 0; i < result.size(); i++) {
             System.out.println((i + 1) + ". " + result.get(i));
+        }
+    }
+
+    /**
+     * Шукає товари за UUID який ввів користувач.
+     */
+    private static void searchByUuid(Scanner scanner, Store store) {
+        String rawUuid = readNonEmptyString(scanner, "Введіть UUID: ");
+
+        try {
+            UUID uuid = UUID.fromString(rawUuid);
+            StoreItem item = store.searchByUuid(uuid);
+
+            if (item == null) {
+                System.out.println("Об'єкт з таким UUID не знайдено");
+                return;
+            }
+
+            System.out.println("Знайдено:");
+            System.out.println(item);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Некоректний формат UUID");
         }
     }
 
