@@ -5,6 +5,7 @@ package sumdu.edu.ua;
  */
 public class StoreJsonData {
 
+    private String uuid;
     private String type;
     private String name;
     private String size;
@@ -13,6 +14,14 @@ public class StoreJsonData {
     private int modelQuantity;
     private String extra;
     private int storeQuantity;
+
+    public String getUuid() {
+        return uuid;
+    }
+
+    public void setUuid(String uuid) {
+        this.uuid = uuid;
+    }
 
     public String getType() {
         return type;

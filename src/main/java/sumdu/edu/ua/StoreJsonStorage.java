@@ -3,6 +3,7 @@ package sumdu.edu.ua;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
+import java.util.UUID;
 import sumdu.edu.ua.enums.Size;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -70,14 +71,16 @@ public class StoreJsonStorage {
         Size size = Size.valueOf(d.getSize());
         Clothes clothes;
 
+        UUID uuid = UUID.fromString(d.getUuid());
+
         if ("Pants".equals(d.getType())) {
-            clothes = new Pants(d.getName(), size, d.getPrice(), d.getBrand(), d.getModelQuantity(), Integer.parseInt(d.getExtra()));
+            clothes = new Pants(uuid, d.getName(), size, d.getPrice(), d.getBrand(), d.getModelQuantity(), Integer.parseInt(d.getExtra()));
         } else if ("Shirts".equals(d.getType())) {
-            clothes = new Shirts(d.getName(), size, d.getPrice(), d.getBrand(), d.getModelQuantity(), Integer.parseInt(d.getExtra()));
+            clothes = new Shirts(uuid, d.getName(), size, d.getPrice(), d.getBrand(), d.getModelQuantity(), Integer.parseInt(d.getExtra()));
         } else if ("Jackets".equals(d.getType())) {
-            clothes = new Jackets(d.getName(), size, d.getPrice(), d.getBrand(), d.getModelQuantity(), Boolean.parseBoolean(d.getExtra()));
+            clothes = new Jackets(uuid, d.getName(), size, d.getPrice(), d.getBrand(), d.getModelQuantity(), Boolean.parseBoolean(d.getExtra()));
         } else if ("Shoes".equals(d.getType())) {
-            clothes = new Shoes(d.getName(), size, d.getPrice(), d.getBrand(), d.getModelQuantity(), d.getExtra());
+            clothes = new Shoes(uuid, d.getName(), size, d.getPrice(), d.getBrand(), d.getModelQuantity(), d.getExtra());
         } else {
             throw new IllegalArgumentException("Unknown type: " + d.getType());
         }
@@ -89,6 +92,7 @@ public class StoreJsonStorage {
         StoreJsonData d = new StoreJsonData();
         Clothes c = item.getClothes();
 
+        d.setUuid(c.getUuid().toString());
         d.setName(c.getName());
         d.setSize(c.getSize().name());
         d.setPrice(c.getPrice());
