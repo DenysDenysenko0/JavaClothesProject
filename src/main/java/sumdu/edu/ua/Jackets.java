@@ -1,5 +1,7 @@
 package sumdu.edu.ua;
 
+import java.util.UUID;
+
 import sumdu.edu.ua.enums.Size;
 
 /**
@@ -11,6 +13,11 @@ public class Jackets extends Clothes {
 
     public Jackets(String name, Size size, double price, String brand, int quantity, boolean hasHood) {
         super(name, size, price, brand, quantity);
+        this.hasHood = hasHood;
+    }
+
+    public Jackets(UUID uuid, String name, Size size, double price, String brand, int quantity, boolean hasHood) {
+        super(uuid, name, size, price, brand, quantity);
         this.hasHood = hasHood;
     }
 
