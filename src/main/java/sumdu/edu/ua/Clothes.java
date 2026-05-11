@@ -91,6 +91,10 @@ public abstract class Clothes implements Comparable<Clothes>, Identifiable {
         this.quantity = other.quantity;
     }
 
+    public String getName() {
+        return name;
+    }
+
     /**
      * Встановлює назву.
      *
