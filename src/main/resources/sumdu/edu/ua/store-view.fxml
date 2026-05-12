@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sumdu.edu.ua.StoreGuiController">
+
+    <left>
+        <VBox prefHeight="356.0" prefWidth="291.0" spacing="8">
+            <padding>
+                <Insets bottom="10" left="10" right="10" top="10" />
+            </padding>
+
+                  <Label alignment="CENTER" prefHeight="20.0" prefWidth="274.0" text="Додати товар">
+            <font>
+               <Font name="System Bold" size="14.0" />
+            </font>
+         </Label>
+
+            <GridPane alignment="TOP_CENTER" hgap="8" vgap="8">
+                <Label text="Тип:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <ComboBox fx:id="typeComboBox" prefHeight="26.0" prefWidth="150.0" style="-fx-background-color: #adb5bd;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Назва:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="nameField" style="-fx-background-color: #adb5bd;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Розмір:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <ComboBox fx:id="sizeComboBox" prefHeight="26.0" prefWidth="151.0" style="-fx-background-color: #adb5bd;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <Label text="Ціна:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <TextField fx:id="priceField" style="-fx-background-color: #adb5bd;" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                <Label text="Бренд:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                <TextField fx:id="brandField" style="-fx-background-color: #adb5bd;" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                <Label text="Кількість моделі:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                <TextField fx:id="modelQuantityField" style="-fx-background-color: #adb5bd;" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                <Label text="Додаткове поле:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                <TextField fx:id="extraField" style="-fx-background-color: #adb5bd;" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+                <Label text="Кількість в магазині:" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                <TextField fx:id="storeQuantityField" style="-fx-background-color: #adb5bd;" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+            <columnConstraints>
+               <ColumnConstraints halignment="RIGHT" />
+               <ColumnConstraints />
+            </columnConstraints>
+            <rowConstraints>
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+            </rowConstraints>
+            <VBox.margin>
+               <Insets top="10.0" />
+            </VBox.margin>
+            </GridPane>
+         <BorderPane prefHeight="11.0" prefWidth="270.0">
+            <VBox.margin>
+               <Insets />
+            </VBox.margin>
+            <center>
+      
+                                    <Button onAction="#handleAdd" prefHeight="26.0" prefWidth="262.0" style="-fx-background-color: #a7c957;" text="Додати" textAlignment="CENTER" textFill="WHITE" BorderPane.alignment="CENTER">
+                  <font>
+                     <Font name="System Bold" size="14.0" />
+                  </font>
+               </Button>
+            </center>
+         </BorderPane>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="8">
+            <padding>
+                <Insets bottom="10" left="10" right="10" top="10" />
+            </padding>
+
+            <Label alignment="CENTER" prefHeight="20.0" prefWidth="245.0" text="Cписок товарів">
+            <font>
+               <Font name="System Bold" size="14.0" />
+            </font></Label>
+            <ListView fx:id="itemsListView" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="314.0" prefWidth="250.0" style="-fx-background-color: #dee2e6;" />
+        </VBox>
+    </center>
+
+    <bottom>
+        <VBox spacing="8">
+            <padding>
+                <Insets bottom="10" left="10" right="10" top="10" />
+            </padding>
+
+            <HBox spacing="8">
+                <Label prefHeight="25.0" prefWidth="31.0" text="UUID:" />
+                <TextField fx:id="uuidSearchField" prefHeight="26.0" prefWidth="436.0" style="-fx-background-color: #adb5bd;" />
+                <Button onAction="#handleSearchByUuid" style="-fx-background-color: #669bbc;" text="Знайти" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font></Button>
+            </HBox>
+
+            <Label text="Результат пошуку:">
+            <font>
+               <Font name="System Bold" size="14.0" />
+            </font></Label>
+            <ListView fx:id="searchResultListView" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="110.0" prefWidth="541.0" style="-fx-background-color: #dee2e6;" />
+        </VBox>
+    </bottom>
+</BorderPane>
